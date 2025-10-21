@@ -1,0 +1,15 @@
+
+
+
+FROM php:8.2-fpm
+
+
+WORKDIR /var/www/html
+
+
+RUN apt-get update && apt-get install -y \
+    libsqlite3-dev \
+    zlib1g-dev
+
+
+RUN docker-php-ext-install pdo pdo_sqlite

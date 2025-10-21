@@ -1,0 +1,31 @@
+
+
+version: '3.8'
+
+services:
+ 
+  backend:
+    build:
+      context: ./backend
+    container_name: bilet_php_backend
+    volumes:
+      
+      - ./backend/src:/var/www/html
+      
+      - ./backend/database:/var/www/html/database
+
+  
+  frontend:
+    build:
+      context: ./frontend
+    container_name: bilet_nginx_frontend
+    ports:
+      
+      - "8080:80"
+    volumes:
+      
+      - ./frontend/public:/var/www/html/public
+      
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - backend
